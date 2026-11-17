@@ -13,7 +13,7 @@ cast:
   - "[[Timothy Simons]]"
 cover: "https://image.tmdb.org/t/p/w500/cUpIceeJJoRqUHSCzh6jRSmlpkA.jpg"
 year: 2024
-aired: "2024-2025"
+aired: "2024-2026"
 tags:
   - shows
   - series

@@ -20,4 +20,4 @@ tags:
 
 ## Episodes
 
-![[Shows.base#Episodes]]
+![[references/Shows/Shows.base#Episodes]]
