@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .tile { fill: #121316; }
+    .mark { stroke: #FCFCFD; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #EDEEF0; }
+      .mark { stroke: #0E0F11; }
+    }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <!-- A "C": a three-quarter ring opening to the right -->
+  <path class="mark" d="M43.3 20.7 A16 16 0 1 0 43.3 43.3" fill="none" stroke-width="8" stroke-linecap="round"/>
+</svg>
