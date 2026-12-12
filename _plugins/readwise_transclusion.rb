@@ -70,11 +70,13 @@ module ReadwiseTransclusion
       @overrides = build_overrides(site.data["readwise_books"])
       @library = nil # lazily indexed on first lookup
       @warned_no_token = false
+      @counts = Hash.new(0)
 
       collection = site.collections["notes"]
       return unless collection
 
       collection.docs.each { |doc| bake(doc) }
+      log_summary
     end
 
     private
@@ -112,18 +114,36 @@ module ReadwiseTransclusion
 
       book = resolve_book(title, doc)
       unless book
-        Jekyll.logger.warn "Readwise:", "no book match for #{title.inspect} (#{doc.relative_path})"
+        @counts[:unmatched] += 1
+        Jekyll.logger.debug "Readwise:", "no book match for #{title.inspect} (#{doc.relative_path})"
         return nil
       end
 
       highlights = Array(book["highlights"]).sort_by { |h| h["location"] || Float::INFINITY }
       if highlights.empty?
-        Jekyll.logger.info "Readwise:", "no highlights for #{title.inspect}"
+        @counts[:empty] += 1
+        Jekyll.logger.debug "Readwise:", "no highlights for #{title.inspect}"
         return nil
       end
 
-      Jekyll.logger.info "Readwise:", "baked #{highlights.size} highlight(s) for #{title.inspect}"
+      @counts[:baked] += 1
+      @counts[:highlights] += highlights.size
+      Jekyll.logger.debug "Readwise:", "baked #{highlights.size} highlight(s) for #{title.inspect}"
       format_highlights(highlights)
+    end
+
+    # One line per build instead of one per book. The per-book detail (which
+    # notes matched, which didn't) is logged at debug level: run
+    # `jekyll build --verbose` to see it. Warnings that need action — an
+    # ambiguous title, a stale override — still print on their own.
+    def log_summary
+      return if @counts.empty?
+
+      parts = ["baked #{@counts[:highlights]} highlight(s) into #{@counts[:baked]} note(s)"]
+      parts << "#{@counts[:unmatched]} had no Readwise match" if @counts[:unmatched].positive?
+      parts << "#{@counts[:empty]} matched a book with no highlights" if @counts[:empty].positive?
+      detail = @counts[:unmatched].positive? || @counts[:empty].positive? ? " (jekyll build --verbose lists them)" : ""
+      Jekyll.logger.info "Readwise:", parts.join(", ") + detail
     end
 
     # --- matching -----------------------------------------------------------
