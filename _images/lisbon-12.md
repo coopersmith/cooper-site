@@ -6,5 +6,6 @@ width: 1280
 height: 960
 camera: Apple iPhone 11 Pro
 lens: iPhone 11 Pro back triple camera 6mm f/2
+location: Lisboa, Portugal
 surfaces: []
 ---
