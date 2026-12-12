@@ -7,4 +7,5 @@ height: 3089
 location: Tiverton, United States
 surfaces:
 - diary
+alt: "A vintage red pickup truck parked under traffic lights in winter, Tiverton"
 ---

@@ -7,4 +7,5 @@ height: 2885
 location: Chilmark, United States
 surfaces:
 - diary
+alt: "A hand-painted sign in tall grass above the ocean, Chilmark"
 ---

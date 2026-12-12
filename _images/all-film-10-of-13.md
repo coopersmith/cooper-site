@@ -7,4 +7,5 @@ height: 1959
 location: Paris, France
 surfaces:
 - diary
+alt: "Tour boat on the Seine with the Eiffel Tower in the distance, Paris"
 ---

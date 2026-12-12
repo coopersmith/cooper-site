@@ -5,4 +5,5 @@ image: "/assets/Cuixmala/Cuixmala - 4.jpeg"
 width: 1280
 height: 1045
 surfaces: []
+alt: "A stepped terracotta pool house with a parasol and loungers, Cuixmala"
 ---

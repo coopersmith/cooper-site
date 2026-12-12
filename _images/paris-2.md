@@ -5,4 +5,5 @@ image: "/assets/paris2022/Paris - 2.jpeg"
 width: 1280
 height: 1043
 surfaces: []
+alt: "The glass Louvre Pyramid in front of the palace, Paris"
 ---

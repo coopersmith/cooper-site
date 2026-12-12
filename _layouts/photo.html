@@ -15,7 +15,7 @@ layout: default
     {% assign photo_srcset = page.image | cdn_srcset: page.width, 3200 %}
     <img src="{{ site.baseurl }}{{ page.image | cdn_image: 1600 }}"
          {% if photo_srcset != "" %}srcset="{{ photo_srcset }}" sizes="100vw"{% endif %}
-         alt="{{ page.title }}" class="photo-image"
+         alt="{{ page.alt | default: page.caption | default: page.title | strip_html | escape }}" class="photo-image"
          {% if page.width and page.height %}width="{{ page.width }}" height="{{ page.height }}"{% endif %}>
   </div>
 

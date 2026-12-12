@@ -9,4 +9,5 @@ lens: iPhone 7 Plus back iSight Duo camera 3.99mm f/1.8
 location: 直島町, 日本
 surfaces:
 - diary
+alt: "A square of grass enclosed by concrete walls, Naoshima"
 ---

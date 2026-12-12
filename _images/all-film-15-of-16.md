@@ -7,4 +7,5 @@ height: 3089
 location: Town of Manitowish Waters, United States
 surfaces:
 - diary
+alt: "A donut pool float on a dock looking out over a lake to a swim raft"
 ---

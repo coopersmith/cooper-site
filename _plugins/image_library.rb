@@ -70,9 +70,25 @@ module Jekyll
       end
 
       cleanup_orphaned_records(site, records_dir, known_images)
+      warn_missing_alt(site)
     end
 
     private
+
+    # Alt text is editorial (the machine can't see the picture), so a new
+    # image arrives without it and every surface falls back to its
+    # filename-derived title. Name them, so the gap shows up in the build log.
+    def warn_missing_alt(site)
+      collection = site.collections['images']
+      return unless collection
+
+      missing = collection.docs.select { |doc| doc.data['alt'].to_s.strip.empty? }
+      return if missing.empty?
+
+      slugs = missing.map { |doc| doc.basename_without_ext }.sort
+      Jekyll.logger.warn 'ImageLibrary:',
+                         "#{missing.size} image(s) have no alt text: #{slugs.first(10).join(', ')}#{slugs.size > 10 ? ', …' : ''}"
+    end
 
     def library_roots(site)
       config = site.config['image_library'] || {}

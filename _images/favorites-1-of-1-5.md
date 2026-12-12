@@ -9,4 +9,5 @@ lens: iPhone 16 Pro back triple camera 6.765mm f/1.78
 location: New York, United States
 surfaces:
 - diary
+alt: "A chocolate Labrador asleep on a green sofa, New York"
 ---

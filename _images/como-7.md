@@ -5,4 +5,5 @@ image: "/assets/como2023/Como - 7.jpeg"
 width: 1280
 height: 1045
 surfaces: []
+alt: "A villa among tall cypresses on the shore of Lake Como"
 ---

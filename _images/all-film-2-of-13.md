@@ -7,4 +7,5 @@ height: 1592
 location: Tiverton, United States
 surfaces:
 - diary
+alt: "A green baseball scoreboard against the sky, Tiverton"
 ---

@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: New York, United States
 surfaces:
 - diary
+alt: "Black and white image of a Labrador in a bow tie sitting in a kitchen, New York"
 ---

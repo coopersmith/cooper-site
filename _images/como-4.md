@@ -5,4 +5,5 @@ image: "/assets/como2023/Como - 4.jpeg"
 width: 1045
 height: 1280
 surfaces: []
+alt: "A small red delivery truck parked by a cypress above Lake Como"
 ---

@@ -7,4 +7,5 @@ height: 1592
 location: Town of Southampton, United States
 surfaces:
 - diary
+alt: "A cream house with blue shutters behind pink flowers and ornamental grasses, Southampton"
 ---

@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Amsterdam, Nederland
 surfaces:
 - diary
+alt: "A houseboat moored on a tree-lined canal, Amsterdam"
 ---

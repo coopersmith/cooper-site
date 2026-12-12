@@ -42,7 +42,7 @@ layout: default
           <img
             src="{{ site.baseurl }}{{ photo.image | cdn_image: 1280 }}"
             {% if stream_srcset != "" %}srcset="{{ stream_srcset }}" sizes="(max-width: 1200px) 100vw, 1200px"{% endif %}
-            alt="{{ photo.title }}"
+            alt="{{ photo.alt | default: photo.caption | default: photo.title | strip_html | escape }}"
             class="photo-thumbnail"
             {% if forloop.index > 2 %}loading="lazy"{% else %}fetchpriority="high"{% endif %}
             decoding="async"

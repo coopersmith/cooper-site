@@ -7,4 +7,5 @@ height: 3089
 location: Town of Manitowish Waters, United States
 surfaces:
 - diary
+alt: "A hand holding up a small sunfish on a fishing line over a lake"
 ---

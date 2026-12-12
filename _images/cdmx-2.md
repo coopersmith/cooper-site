@@ -7,4 +7,5 @@ height: 1280
 camera: Leica Q (Typ 116)
 lens: 28.0 mm f/1.7
 surfaces: []
+alt: "The curving tiled facade of the Museo Soumaya against a dusk sky, Mexico City"
 ---

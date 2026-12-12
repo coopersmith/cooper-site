@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Warszawa, Polska
 surfaces:
 - diary
+alt: "The Royal Castle courtyard with its green-domed clock tower, Warsaw"
 ---

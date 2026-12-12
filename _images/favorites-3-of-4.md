@@ -6,4 +6,5 @@ width: 1599
 height: 1960
 surfaces:
 - diary
+alt: "A chevron-tiled dome above terracotta walls, Cuixmala"
 ---

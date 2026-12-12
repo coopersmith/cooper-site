@@ -7,4 +7,5 @@ height: 1959
 location: Milano, Italia
 surfaces:
 - diary
+alt: "Café chairs under a tree in front of a pale industrial building, Milan"
 ---

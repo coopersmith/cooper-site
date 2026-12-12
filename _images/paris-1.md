@@ -5,4 +5,5 @@ image: "/assets/paris2022/Paris - 1.jpeg"
 width: 1280
 height: 1045
 surfaces: []
+alt: "The Louvre Pyramid and palace wings under a blue sky, Paris"
 ---

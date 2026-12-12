@@ -7,4 +7,5 @@ height: 960
 camera: Apple iPhone 11 Pro
 lens: iPhone 11 Pro back triple camera 6mm f/2
 surfaces: []
+alt: "Yellow, red and blue building facades with iron balconies, Lisbon"
 ---

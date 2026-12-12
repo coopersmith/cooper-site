@@ -5,4 +5,5 @@ image: "/assets/como2023/Como - 5.jpeg"
 width: 1280
 height: 1045
 surfaces: []
+alt: "An ivy-covered building and stone footbridge at the water in a Lake Como village"
 ---

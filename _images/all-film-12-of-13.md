@@ -7,4 +7,5 @@ height: 1959
 location: Tiverton, United States
 surfaces:
 - diary
+alt: "A large shade tree on a lawn beside a gray colonial house, Tiverton"
 ---

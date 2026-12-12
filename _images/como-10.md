@@ -5,4 +5,5 @@ image: "/assets/como2023/Como - 10.jpeg"
 width: 1044
 height: 1280
 surfaces: []
+alt: "A woman leaning on a stone balustrade between flower urns above Lake Como"
 ---

@@ -5,4 +5,5 @@ image: "/assets/como2023/Como - 12.jpeg"
 width: 1280
 height: 1045
 surfaces: []
+alt: "A green shutter and climbing vine on a white wall, Lake Como"
 ---

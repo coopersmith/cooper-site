@@ -5,4 +5,5 @@ image: "/assets/paris2022/Paris - 5.jpeg"
 width: 1045
 height: 1280
 surfaces: []
+alt: "The top of the Eiffel Tower above green trees, Paris"
 ---

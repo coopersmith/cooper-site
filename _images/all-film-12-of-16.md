@@ -7,4 +7,5 @@ height: 1591
 location: Town of Manitowish Waters, United States
 surfaces:
 - diary
+alt: "A smiling woman resting her arms on a dock in a lake, Manitowish Waters"
 ---

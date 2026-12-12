@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Amsterdam, Nederland
 surfaces:
 - diary
+alt: "Black and white image of boxes on shelves in a dim shop, Amsterdam"
 ---

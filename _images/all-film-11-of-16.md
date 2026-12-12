@@ -7,4 +7,5 @@ height: 1592
 location: West Tisbury, United States
 surfaces:
 - diary
+alt: "A horse grazing in a pasture in front of a gray barn, West Tisbury"
 ---

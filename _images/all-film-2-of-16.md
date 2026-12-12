@@ -7,4 +7,5 @@ height: 2747
 location: Chilmark, United States
 surfaces:
 - diary
+alt: "A pile of cooked lobsters on a blue patterned tray, Chilmark"
 ---

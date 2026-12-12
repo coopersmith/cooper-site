@@ -7,4 +7,5 @@ height: 3089
 location: Town of Manitowish Waters, United States
 surfaces:
 - diary
+alt: "A pink sprinkled donut pool float on a dock over dark water"
 ---

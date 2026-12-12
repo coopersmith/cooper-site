@@ -5,4 +5,5 @@ image: "/assets/Cuixmala/Cuixmala - 11.jpeg"
 width: 1045
 height: 1280
 surfaces: []
+alt: "A stone fountain in an arched terracotta courtyard, Cuixmala"
 ---

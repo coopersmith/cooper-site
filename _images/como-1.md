@@ -5,4 +5,5 @@ image: "/assets/como2023/Como - 1.jpeg"
 width: 1045
 height: 1280
 surfaces: []
+alt: "Open window shutters framing a cypress and Lake Como"
 ---

@@ -5,4 +5,5 @@ image: "/assets/como2023/Como - 11.jpeg"
 width: 1044
 height: 1280
 surfaces: []
+alt: "Stone urns of flowers on a balustrade above Lake Como"
 ---

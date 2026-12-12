@@ -7,4 +7,5 @@ height: 3089
 location: Chilmark, United States
 surfaces:
 - diary
+alt: "A green rescue buoy on a post in the dunes, Chilmark"
 ---
