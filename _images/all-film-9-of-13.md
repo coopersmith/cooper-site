@@ -7,4 +7,5 @@ height: 1955
 location: Paris, France
 surfaces:
 - diary
+alt: "The glass Louvre Pyramid in front of the palace, Paris"
 ---

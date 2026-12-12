@@ -6,4 +6,5 @@ width: 1280
 height: 1045
 location: Careno, Italia
 surfaces: []
+alt: "An ivy-covered building and stone footbridge at the water in a Lake Como village"
 ---

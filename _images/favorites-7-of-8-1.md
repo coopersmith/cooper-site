@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Tiverton, United States
 surfaces:
 - diary
+alt: "A barn glowing in fog at night, Tiverton"
 ---

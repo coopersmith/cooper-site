@@ -7,4 +7,5 @@ height: 2010
 location: New Orleans, United States
 surfaces:
 - diary
+alt: "Bentwood chairs at a table in late sunlight on a porch, New Orleans"
 ---

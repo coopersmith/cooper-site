@@ -5,4 +5,5 @@ image: "/assets/Cuixmala/Cuixmala - 6.jpeg"
 width: 1045
 height: 1280
 surfaces: []
+alt: "A tiled chevron dome above terracotta walls, Cuixmala"
 ---

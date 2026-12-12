@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Town of Manitowish Waters, United States
 surfaces:
 - diary
+alt: "A chocolate Labrador hidden in a dense green pine, Manitowish Waters"
 ---

@@ -7,4 +7,5 @@ height: 1959
 location: Venezia, Italia
 surfaces:
 - diary
+alt: "A woman sitting on a stone bench beside a doorway topped with carved busts, Venice"
 ---

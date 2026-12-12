@@ -6,4 +6,5 @@ width: 849
 height: 1280
 location: New Orleans, United States
 surfaces: []
+alt: "Bentwood chairs at a table in late sunlight on a porch, New Orleans"
 ---

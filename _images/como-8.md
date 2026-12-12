@@ -6,4 +6,5 @@ width: 1280
 height: 1044
 location: Tremezzina, Italia
 surfaces: []
+alt: "Gardens and cypresses of Villa del Balbianello on its point in Lake Como"
 ---

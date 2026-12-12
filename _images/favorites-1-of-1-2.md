@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Tiverton, United States
 surfaces:
 - diary
+alt: "A chocolate Labrador puppy with an autumn leaf in its mouth, Tiverton"
 ---

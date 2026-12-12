@@ -7,4 +7,5 @@ height: 1959
 location: Paris, France
 surfaces:
 - diary
+alt: "Colorful balloon sculptures on tall stems in front of a stone building, Paris"
 ---

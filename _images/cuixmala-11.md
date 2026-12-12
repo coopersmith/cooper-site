@@ -6,4 +6,5 @@ width: 1045
 height: 1280
 location: México
 surfaces: []
+alt: "A stone fountain in an arched terracotta courtyard, Cuixmala"
 ---

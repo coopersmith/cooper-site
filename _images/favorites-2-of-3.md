@@ -9,4 +9,5 @@ lens: 28.0 mm f/1.7
 location: 京都市, 日本
 surfaces:
 - diary
+alt: "A path through a tall bamboo forest, Kyoto"
 ---

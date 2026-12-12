@@ -7,4 +7,5 @@ height: 3089
 location: Chilmark, United States
 surfaces:
 - diary
+alt: "A red rescue buoy in the sand at the water's edge, Chilmark"
 ---

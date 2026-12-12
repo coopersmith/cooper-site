@@ -7,4 +7,5 @@ height: 3009
 location: United States
 surfaces:
 - diary
+alt: "A lighthouse rising beyond tall green leaves, Martha's Vineyard"
 ---

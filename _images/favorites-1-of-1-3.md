@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Little Compton, United States
 surfaces:
 - diary
+alt: "Two people and a dog walking on a winter beach, Little Compton"
 ---

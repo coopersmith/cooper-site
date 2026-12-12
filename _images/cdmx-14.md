@@ -8,4 +8,5 @@ camera: Leica Q (Typ 116)
 lens: 28.0 mm f/1.7
 location: Ciudad de México, México
 surfaces: []
+alt: "A magenta wall with cacti and bare branches in a courtyard, Mexico City"
 ---

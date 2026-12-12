@@ -7,6 +7,6 @@ height: 854
 camera: Leica Q (Typ 116)
 lens: 28.0 mm f/1.7
 location: New Orleans, United States
-alt: Second line
+alt: "A trombone slide over cracked pavement at a second line parade, New Orleans"
 surfaces: []
 ---

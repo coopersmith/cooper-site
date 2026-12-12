@@ -7,4 +7,5 @@ height: 2274
 location: Town of Manitowish Waters, United States
 surfaces:
 - diary
+alt: "A watermelon-slice pool float on dark lake water"
 ---

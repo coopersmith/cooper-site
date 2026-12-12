@@ -7,4 +7,5 @@ height: 3016
 location: United States
 surfaces:
 - diary
+alt: "Black and white image of two men on a boat holding up a fish they caught"
 ---

@@ -7,4 +7,5 @@ height: 3089
 location: Chilmark, United States
 surfaces:
 - diary
+alt: "A tray of red lobsters on a table beside a shingled wall, Chilmark"
 ---

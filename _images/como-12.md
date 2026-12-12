@@ -6,4 +6,5 @@ width: 1280
 height: 1045
 location: Torno, Italia
 surfaces: []
+alt: "A green shutter and climbing vine on a white wall, Lake Como"
 ---

@@ -6,4 +6,5 @@ width: 2358
 height: 1924
 surfaces:
 - diary
+alt: "Sunlight and shadow across a terracotta arcade, Cuixmala"
 ---

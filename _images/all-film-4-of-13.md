@@ -7,4 +7,5 @@ height: 3089
 location: Town of Manitowish Waters, United States
 surfaces:
 - diary
+alt: "Sun breaking through tall pines in winter, Manitowish Waters"
 ---

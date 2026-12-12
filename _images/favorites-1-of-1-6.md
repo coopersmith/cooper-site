@@ -9,4 +9,5 @@ lens: iPhone 16 Pro back triple camera 15.66mm f/2.8
 location: New York, United States
 surfaces:
 - diary
+alt: "A tennis player serving on a blue court in a packed stadium, New York"
 ---

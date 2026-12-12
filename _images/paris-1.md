@@ -6,4 +6,5 @@ width: 1280
 height: 1045
 location: Paris, France
 surfaces: []
+alt: "The Louvre Pyramid and palace wings under a blue sky, Paris"
 ---

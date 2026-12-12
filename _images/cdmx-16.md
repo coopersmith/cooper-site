@@ -8,4 +8,5 @@ camera: Leica Q (Typ 116)
 lens: 28.0 mm f/1.7
 location: Ciudad de México, México
 surfaces: []
+alt: "Clay pots against lavender and magenta walls, Mexico City"
 ---

@@ -6,4 +6,5 @@ width: 1045
 height: 1280
 location: Torno, Italia
 surfaces: []
+alt: "Open window shutters framing a cypress and Lake Como"
 ---

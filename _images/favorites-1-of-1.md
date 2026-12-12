@@ -7,4 +7,5 @@ height: 1958
 location: Milano, Italia
 surfaces:
 - diary
+alt: "The Gothic spires of the Duomo di Milano against the sky"
 ---

@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Hof bei Salzburg, Österreich
 surfaces:
 - diary
+alt: "A person walking down a snow-covered wooded path, near Salzburg"
 ---

@@ -6,4 +6,5 @@ width: 1044
 height: 1280
 location: Blevio, Italia
 surfaces: []
+alt: "A woman leaning on a stone balustrade between flower urns above Lake Como"
 ---

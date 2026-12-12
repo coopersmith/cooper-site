@@ -6,4 +6,5 @@ width: 1045
 height: 1280
 location: Paris, France
 surfaces: []
+alt: "The top of the Eiffel Tower above green trees, Paris"
 ---

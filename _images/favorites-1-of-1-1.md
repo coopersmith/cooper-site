@@ -9,4 +9,5 @@ lens: SUMMILUX 1:1.7/28 ASPH.
 location: Marrakech ⵎⵕⵕⴰⴽⵯⵛ مراكش, Maroc ⵍⵎⵖⵔⵉⴱ المغرب
 surfaces:
 - diary
+alt: "Looking up through a red courtyard to a square of sky, Marrakech"
 ---

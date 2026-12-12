@@ -7,4 +7,5 @@ height: 3089
 location: Chilmark, United States
 surfaces:
 - diary
+alt: "A red mailbox among green shrubs in front of a misty field, Chilmark"
 ---

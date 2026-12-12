@@ -8,4 +8,5 @@ camera: Leica Q (Typ 116)
 lens: 28.0 mm f/1.7
 location: Lisboa, Portugal
 surfaces: []
+alt: "A patchwork figure sculpture with outstretched arms against a blue sky, Lisbon"
 ---

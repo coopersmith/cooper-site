@@ -6,4 +6,5 @@ width: 1280
 height: 1045
 location: Tremezzina, Italia
 surfaces: []
+alt: "A villa among tall cypresses on the shore of Lake Como"
 ---

@@ -7,4 +7,5 @@ height: 1592
 location: Chilmark, United States
 surfaces:
 - diary
+alt: "A woman smiling over the wall of an outdoor shower beside a shingled house, Chilmark"
 ---

@@ -9,4 +9,5 @@ lens: 28.0 mm f/1.7
 location: 目黒区, 日本
 surfaces:
 - diary
+alt: "An orange fire glowing in a dark restaurant hearth, Tokyo"
 ---

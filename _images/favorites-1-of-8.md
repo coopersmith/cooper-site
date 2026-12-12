@@ -9,4 +9,5 @@ lens: 28.0 mm f/1.7
 location: 玉野市, 日本
 surfaces:
 - diary
+alt: "A man walking across the deck of a ferry in Japan"
 ---

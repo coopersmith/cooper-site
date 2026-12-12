@@ -69,7 +69,7 @@ module Jekyll
     def render_figure(site, record, caption_override)
       data = record.data
       baseurl = site.config['baseurl'].to_s
-      alt = data['alt'] || data['title'] || ''
+      alt = [data['alt'], data['caption'], data['title']].find { |v| !v.to_s.strip.empty? } || ''
       caption = caption_override.to_s.empty? ? data['caption'] : caption_override
       width = data['width']
       height = data['height']

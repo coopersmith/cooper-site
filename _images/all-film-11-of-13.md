@@ -7,4 +7,5 @@ height: 2463
 location: Paris, France
 surfaces:
 - diary
+alt: "The Eiffel Tower rising above green trees under a cloudy blue sky, Paris"
 ---

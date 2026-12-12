@@ -9,4 +9,5 @@ lens: iPhone 16 Pro back triple camera 6.765mm f/1.78
 location: Warszawa, Polska
 surfaces:
 - diary
+alt: "Sigismund's Column and the Royal Castle in Castle Square, Warsaw"
 ---

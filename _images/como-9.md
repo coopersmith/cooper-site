@@ -6,4 +6,5 @@ width: 1280
 height: 1045
 location: Blevio, Italia
 surfaces: []
+alt: "A stone balustrade and flower urn overlooking Lake Como"
 ---

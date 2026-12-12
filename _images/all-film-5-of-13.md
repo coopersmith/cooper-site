@@ -7,4 +7,5 @@ height: 2029
 location: México
 surfaces:
 - diary
+alt: "A stone fountain in an arched terracotta courtyard, Cuixmala"
 ---

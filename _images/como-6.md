@@ -6,4 +6,5 @@ width: 1280
 height: 1045
 location: Careno, Italia
 surfaces: []
+alt: "A village on a green hillside dropping into Lake Como"
 ---

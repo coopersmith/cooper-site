@@ -8,4 +8,5 @@ camera: Leica Q (Typ 116)
 lens: 28.0 mm f/1.7
 location: Ciudad de México, México
 surfaces: []
+alt: "A bowl of limes on a wooden table beneath a framed yellow abstract painting, Mexico City"
 ---

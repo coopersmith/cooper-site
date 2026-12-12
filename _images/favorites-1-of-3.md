@@ -8,4 +8,5 @@ camera: Leica Q (Typ 116)
 lens: 28.0 mm f/1.7
 surfaces:
 - diary
+alt: "A dark doorway opening onto a lit bike shop, Japan"
 ---
