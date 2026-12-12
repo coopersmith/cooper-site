@@ -16,6 +16,15 @@
 # sticks. Geocoding runs only for records with no `location` yet, keeping
 # API calls one-time.
 #
+# Geocoding is skipped on Netlify by default. A deploy's writes to _images/
+# are thrown away when the build ends, so a lookup there is paid for again on
+# every deploy (1 s per photo under Nominatim's rate limit) and never saved.
+# Locations are filled where the answer can be committed instead: a local
+# build, or the "Geocode photos" GitHub Action (scripts/geocode_images.rb),
+# which runs whenever images land on main. Set `image_library.geocode_on_netlify:
+# true` to opt back in. A record whose lookup found nothing (open water, a
+# shot from a plane) gets `location: ""` so it isn't retried every build.
+#
 # `surfaces` is the routing: a list of the site surfaces an image appears on
 # (diary, best, …). Pages query it (`where_exp: img.surfaces contains 'x'`).
 # A new record starts with its root's default surfaces from _config.yml.
@@ -28,10 +37,8 @@ require 'exifr/jpeg'
 require 'exifr/tiff'
 require 'fileutils'
 require 'pathname'
-require 'net/http'
-require 'json'
-require 'uri'
 require 'yaml'
+require_relative 'reverse_geocoder'
 require 'date'
 
 module Jekyll
@@ -55,6 +62,9 @@ module Jekyll
       records_dir = File.join(site.source, RECORDS_DIR)
       FileUtils.mkdir_p(records_dir)
 
+      @geocode = geocoding_enabled?(site)
+      @skipped_geocodes = 0
+
       known_images = []
 
       roots.each do |root|
@@ -71,6 +81,12 @@ module Jekyll
 
       cleanup_orphaned_records(site, records_dir, known_images)
       warn_missing_alt(site)
+
+      return if @skipped_geocodes.zero?
+
+      Jekyll.logger.warn 'ImageLibrary:',
+                         "#{@skipped_geocodes} photo(s) have GPS but no location. Skipped geocoding on Netlify " \
+                         '(writes here are discarded); the "Geocode photos" GitHub Action fills and commits them.'
     end
 
     private
@@ -88,6 +104,12 @@ module Jekyll
       slugs = missing.map { |doc| doc.basename_without_ext }.sort
       Jekyll.logger.warn 'ImageLibrary:',
                          "#{missing.size} image(s) have no alt text: #{slugs.first(10).join(', ')}#{slugs.size > 10 ? ', …' : ''}"
+    end
+
+    def geocoding_enabled?(site)
+      return true unless ENV['NETLIFY'] == 'true'
+
+      (site.config['image_library'] || {})['geocode_on_netlify'] == true
     end
 
     def library_roots(site)
@@ -170,7 +192,7 @@ module Jekyll
 
       if exif && geocode
         location = extract_location(exif, image_path)
-        facts['location'] = location if location
+        facts['location'] = location unless location.nil?
       end
 
       facts
@@ -332,40 +354,16 @@ module Jekyll
       gps = (exif.gps rescue nil)
       return nil unless gps && gps.latitude && gps.longitude
 
-      Jekyll.logger.info 'ImageLibrary:', "Geocoding #{File.basename(image_path)} (#{gps.latitude}, #{gps.longitude})..."
-      reverse_geocode(gps.latitude, gps.longitude)
-    end
-
-    def reverse_geocode(lat, lng)
-      # OpenStreetMap Nominatim (free, no key); the sleep respects their rate limit.
-      sleep(1)
-
-      uri = URI("https://nominatim.openstreetmap.org/reverse?lat=#{lat}&lon=#{lng}&format=json&addressdetails=1")
-      http = Net::HTTP.new(uri.host, uri.port)
-      http.use_ssl = true
-      http.read_timeout = 10
-      http.open_timeout = 10
-
-      request = Net::HTTP::Get.new(uri)
-      request['User-Agent'] = 'Jekyll Photo Blog/1.0' # Required by Nominatim
-
-      response = http.request(request)
-      unless response.code == '200'
-        Jekyll.logger.warn 'ImageLibrary:', "Geocoding API returned #{response.code} for #{lat}, #{lng}"
+      unless @geocode
+        @skipped_geocodes += 1
         return nil
       end
 
-      address = JSON.parse(response.body)['address']
-      return nil unless address
-
-      city = address['city'] || address['town'] || address['village'] || address['municipality'] || address['suburb']
-      country = address['country']
-      return nil unless city || country
-
-      [city, country].compact.join(', ')
-    rescue StandardError => e
-      Jekyll.logger.warn 'ImageLibrary:', "Geocoding failed for #{lat}, #{lng}: #{e.message}"
-      nil
+      unless ReverseGeocoder.cached?(gps.latitude, gps.longitude)
+        Jekyll.logger.info 'ImageLibrary:', "Geocoding #{File.basename(image_path)} (#{gps.latitude}, #{gps.longitude})..."
+      end
+      ReverseGeocoder.lookup(gps.latitude, gps.longitude,
+                             log: ->(msg) { Jekyll.logger.warn 'ImageLibrary:', msg })
     end
 
     # ── Orphan cleanup ────────────────────────────────────────────────

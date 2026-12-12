@@ -240,6 +240,9 @@ body.photo-page-body {
 
   @media (max-width: 600px) {
     width: 100%;
+    // Without this the padding and border land on top of the 100% and
+    // the stacked buttons run ~40px past the right edge of a phone.
+    box-sizing: border-box;
   }
 }
 

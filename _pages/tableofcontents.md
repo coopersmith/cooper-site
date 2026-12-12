@@ -1,6 +1,7 @@
 ---
 layout: page
 title: ToC
+description: "Every note on this site, newest first."
 id: tableofcontents
 permalink: /tableofcontents/
 ---

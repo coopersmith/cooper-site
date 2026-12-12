@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+description: "Cooper Smith is a product design leader in Brooklyn, NY."
 permalink: /about
 ---
 
