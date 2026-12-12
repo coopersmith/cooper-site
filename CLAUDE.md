@@ -19,6 +19,8 @@ bundle exec jekyll serve
 
 The site deploys to Netlify automatically. Production URL: https://coopersmith.nyc
 
+Third-party API keys stay out of browser JavaScript. Pages call Netlify functions in `netlify/functions/` instead, which read keys from Netlify environment variables: `lastfm.js` (needs `LASTFM_API_KEY`) proxies an allowlist of Last.fm read methods for the homepage "Lately" line and `/listening`, so a new Last.fm method or parameter has to be added to that allowlist too.
+
 ## Architecture
 
 This is a Jekyll-based digital garden/personal website with Obsidian-style wikilink support.
