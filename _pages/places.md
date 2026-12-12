@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Places
+description: "My recommended restaurants, bars, and haunts around the world, on a list and a map."
 id: places
 permalink: /places/
 ---

@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Every HTML page the site publishes: the pages in _pages/ plus every
+  output collection (notes, the image library's /photos/<slug>/ pages).
+  Leave a page out with `sitemap: false` in its frontmatter. Notes carry
+  their git-derived last-modified time (_plugins/last_modified_at_generator.rb).
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for page in site.html_pages %}
+  {%- if page.sitemap == false or page.url == "/404.html" or page.url contains "/404" %}{% continue %}{% endif %}
+  <url><loc>{{ site.url }}{{ page.url | uri_escape }}</loc></url>
+{%- endfor %}
+{%- for collection in site.collections %}
+  {%- unless collection.output %}{% continue %}{% endunless %}
+  {%- for doc in collection.docs %}
+    {%- if doc.sitemap == false %}{% continue %}{% endif %}
+  <url><loc>{{ site.url }}{{ doc.url | uri_escape }}</loc>
+    {%- if doc.last_modified_at_timestamp %}<lastmod>{{ doc.last_modified_at_timestamp }}</lastmod>{% endif -%}
+  </url>
+  {%- endfor %}
+{%- endfor %}
+</urlset>

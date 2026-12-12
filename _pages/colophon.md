@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Colophon
+description: "How this site is built: typeface, tools, and the idea of a digital garden behind it."
 permalink: /colophon
 ---
 

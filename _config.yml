@@ -1,6 +1,11 @@
 title:               Cooper Smith
 description: Cooper Smith's digital garden
 url: "https://coopersmith.nyc"  # Your production URL
+
+# Share image for any page that doesn't set its own `image` (_includes/head.html),
+# so links to the site never unfurl as a bare text card. A library path, so it
+# goes through the image CDN like every other image.
+og_image: "/assets/photos/2025-07-28 NFC - 1 of 1.jpeg"
 author:
   name: Cooper Smith
 
@@ -51,7 +56,9 @@ image_embeds:
   click: none
 
 include:             ['_pages']
-exclude:             ['_includes/notes_graph.json', '_dev']
+# Repo docs (README, CLAUDE.md, BACKLOG, LICENSE) are for working on the site,
+# not pages on it — without this Jekyll copies them into _site verbatim.
+exclude:             ['_includes/notes_graph.json', '_dev', 'README.md', 'CLAUDE.md', 'BACKLOG.md', 'LICENSE', 'netlify.toml', 'scripts']
 # You may need to change the base URL depending on your deploy configuration.
 baseurl:             ''
 

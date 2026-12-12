@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Media Diet
+description: "Everything I've been reading, watching, listening to, and seeing live."
 id: media
 permalink: /media/
 ---
