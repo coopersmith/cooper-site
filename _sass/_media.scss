@@ -211,6 +211,9 @@
   /* Filter chips wrap awkwardly on narrow screens — use a dropdown */
   .media-filters .tag { display: none; }
   .media-filter-select { display: inline-block; }
+  /* Status, sort and the List/Covers toggle don't fit one 375px line;
+     unwrapped, the toggle was clipped mid-word ("Cov"). */
+  .media-toolbar-controls { flex-wrap: wrap; row-gap: 0.7em; }
 
   /* ---- List view: on a phone the fixed 5-column table crushes the
      title into a sliver while year + rating hug the far edge. Stack each
@@ -233,6 +236,10 @@
     border-bottom: 0.25px solid var(--color-border);
   }
   #media-library .media-list td { padding: 0; border: 0; width: auto; }
+  /* The header row is laid out by the same row grid, which has no area
+     for its five cells, so it scattered into a broken "Title / Completed
+     Rating" block. The Sort menu above already covers what it offered. */
+  #media-library .media-list thead { display: none; }
 
   #media-library .media-list .index-title { grid-area: title; }
   /* Drop the redundant type tag and the year — both are low-value here:
