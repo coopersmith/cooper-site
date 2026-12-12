@@ -1,0 +1,63 @@
+# Fills in `location` on image library records (_images/*.md) by reverse
+# geocoding each photo's GPS, then commits the result. Netlify builds skip
+# geocoding because anything they write is thrown away when the build ends,
+# so this is where locations get filled and kept. See
+# scripts/geocode_images.rb and _plugins/image_library.rb.
+#
+# Runs when images or records land on main, and on demand from the Actions
+# tab. No secrets needed: Nominatim is keyless, GITHUB_TOKEN is automatic.
+name: Geocode photos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_images/**"
+      - "assets/**/*.jpg"
+      - "assets/**/*.jpeg"
+      - "assets/**/*.JPG"
+      - "assets/**/*.JPEG"
+      - "assets/**/*.tif"
+      - "assets/**/*.tiff"
+      - "scripts/geocode_images.rb"
+      - "_plugins/reverse_geocoder.rb"
+      - ".github/workflows/geocode-photos.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# Nominatim allows one request a second per client; never run two at once.
+concurrency:
+  group: geocode-photos
+  cancel-in-progress: false
+
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+
+      - name: Install exifr
+        run: gem install exifr --no-document
+
+      - name: Geocode records missing a location
+        run: ruby scripts/geocode_images.rb
+
+      - name: Commit filled-in locations
+        run: |
+          if [[ -n "$(git status --porcelain _images)" ]]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _images
+            git commit -m "Geocode photo locations"
+            # The notes sync can push while this runs; rebase onto it.
+            git pull --rebase origin main
+            git push
+          else
+            echo "Every photo with GPS already has a location."
+          fi
