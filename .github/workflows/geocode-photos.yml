@@ -40,7 +40,9 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: .ruby-version
+          # Not .ruby-version: newer runner images only carry the latest patch of
+          # each series, so the pinned 3.2.2 404s. The script is stdlib + exifr.
+          ruby-version: "3.3"
 
       - name: Install exifr
         run: gem install exifr --no-document
