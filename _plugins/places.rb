@@ -225,7 +225,7 @@ class PlacesGenerator < Jekyll::Generator
   # which drops slugs it has no chip for.
   def locate(locs)
     city, area = resolve_city_area(Array(locs))
-    country = resolve_country(city)
+    country = resolve_country(city, locs)
     city = nil if city && country && city.casecmp?(country)
     # Opens with a country, falling back to the same Elsewhere bucket a venue
     # with no geography lands in, so the two hang off the tree identically.
@@ -324,7 +324,7 @@ class PlacesGenerator < Jekyll::Generator
     doc.data["place_type"] = normalize_link(Array(doc.data["type"]).first)
 
     city, area = resolve_city_area(doc.data["loc"])
-    country = resolve_country(city)
+    country = resolve_country(city, doc.data["loc"])
 
     # A venue filed straight under a country ([[Mexico]]) resolves its country
     # as its "city"; collapse that rather than emit a Mexico → Mexico tier.
@@ -364,13 +364,17 @@ class PlacesGenerator < Jekyll::Generator
 
   # City → country: the city's own destination note first (its `loc` names the
   # country), then _data/places_geo.yml, then the "city" that is itself a
-  # country. Nil for a city we have no geography for — those group under
-  # "Elsewhere" and get named in a build warning.
-  def resolve_country(city)
+  # country, then a country the venue's own chain names ([[Florence]],
+  # [[Italy]] — the vault already said where Florence is, so it shouldn't need
+  # a places_geo.yml line to be believed). Nil for a city we have no geography
+  # for — those group under "Elsewhere" and get named in a build warning.
+  def resolve_country(city, locs = nil)
     return nil if blank?(city)
     known = @city_country[city.to_s.downcase]
     return canonical(known) unless blank?(known)
     return canonical(city) if country?(city)
+    named = Array(locs).map { |l| canonical(normalize_link(l)) }.find { |l| country?(l) }
+    return named unless blank?(named)
     @unplaced[city] = true
     nil
   end
