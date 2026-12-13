@@ -46,7 +46,7 @@ index table under the prose.{%- endcomment -%}
     {%- for v in dest_venues -%}
       <tr {% include place-row-attrs.html v=v %}>
         <td class="index-title"><a class="internal-link" href="{{ site.baseurl }}{{ v.url }}">{{ v.title | titlecase }}</a></td>
-        <td class="index-meta">{% if v.place_type and v.place_type != '' %}<span class="tag">{{ v.place_type }}</span>{% endif %}</td>
+        <td class="index-meta">{% if v.place_type and v.place_type != '' %}<a class="tag internal-link" href="{{ site.baseurl }}/places/?type={{ v.place_type | slugify }}&amp;view=map">{{ v.place_type }}</a>{% endif %}</td>
         <td class="index-date muted media-rating">{%- if v.rating -%}<span class="rating-num" aria-label="{{ v.rating }} out of 7">{{ v.rating }}</span>{%- endif -%}</td>
       </tr>
     {%- endfor -%}
@@ -80,7 +80,13 @@ index table under the prose.{%- endcomment -%}
 {%- else -%}
 <article class="place-note">
   <div class="place-note-head">
-    <span class="tag place-note-type">{{ page.place_type | default: 'Place' }}</span>
+    {%- comment -%}The category is a way back into the list: it opens /places/
+    filtered to that type, on the map, as the type dropdown would.{%- endcomment -%}
+    {%- if page.place_type and page.place_type != '' -%}
+    <a class="tag place-note-type internal-link" href="{{ site.baseurl }}/places/?type={{ page.place_type | slugify }}&amp;view=map" title="All my {{ page.place_type | escape }} places">{{ page.place_type }}</a>
+    {%- else -%}
+    <span class="tag place-note-type">Place</span>
+    {%- endif %}
     <h1>{{ heading }}</h1>
     <dl class="place-facts">
       {%- comment -%}A venue filed straight under a country (no city in its
