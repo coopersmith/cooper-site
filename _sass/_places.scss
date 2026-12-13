@@ -5,10 +5,9 @@
 
 /* ---- Destination filter: country → city → neighborhood drill-down ---- */
 /* One wrapping row of country chips. Opening a branch expands its children
-   inline, straight after the chip you tapped, as a tinted group — so the
-   cities of Morocco sit next to Morocco rather than in a separate row below
-   the whole country list. A city's neighborhoods nest the same way inside its
-   country's group, a shade deeper. Chips are the shared `.tag` — only the
+   inline, straight after the chip you tapped — so the cities of Morocco sit
+   next to Morocco rather than in a separate row below the whole country
+   list. A city's neighborhoods nest the same way after their city. Chips are the shared `.tag` — only the
    tri-state, the count badge and the branch grouping are new here. */
 .places-dest {
   display: flex;
@@ -29,23 +28,26 @@
   width: 100%;
 }
 
-.places-branch {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35em;
-  padding: 0.2em 0.4em;
-  border-radius: 0.9em;
-  background: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
-  max-width: 100%;
-}
-.places-branch .places-branch {
-  background: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+/* A branch adds no box of its own (display: contents), so its chips flow in
+   the same row as the countries and an opened branch only moves what comes
+   after it, not the whole toolbar. A leading › ties it to its parent chip,
+   and its chips are a size down, so "Morocco › Marrakech" reads as a
+   drill-down and the next full-size chip reads as the next country. */
+.places-branch { display: contents; }
+.places-branch::before {
+  content: "\203A";
+  color: var(--color-text-tertiary);
+  font-size: 0.9em;
+  line-height: 1;
+  margin: 0 -0.15em;
 }
 .places-branch[hidden] { display: none; }
 
 /* Children read a touch quieter than their parent. */
-.places-branch .places-node { font-size: 0.7em; }
+.places-branch .places-node { font-size: 0.68em; }
+/* Neighborhoods sit inside their country's run of cities, so a dashed
+   outline marks where a city's neighborhoods stop and the next city starts. */
+.places-branch .places-branch .places-node:not(.is-active):not(.is-mixed) { border-style: dashed; }
 
 .places-node[hidden] { display: none; }
 
@@ -540,7 +542,7 @@ button.tag.places-node.is-empty.is-mixed {
   }
   .places-tier::-webkit-scrollbar { display: none; }
   .places-tier .tag { flex: 0 0 auto; }
-  .places-branch { flex-wrap: nowrap; flex: 0 0 auto; }
+  .places-branch::before { flex: 0 0 auto; }
 
   /* The fixed 5-column table crushes on a phone (same fix as /media/):
      stack each row — name full-width, then where (left) and rating (right).
