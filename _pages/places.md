@@ -30,7 +30,7 @@ time).{%- endcomment -%}
 {% assign types = types | sort %}
 
 {%- comment -%}Destination filter: a drill-down over the country → city →
-neighborhood tree, one row per tier. A flat chip per city didn't scale — the
+neighborhood tree. A flat chip per city didn't scale — the
 number of chips grew with the number of places (47 venues had produced 26 city
 chips, 17 of them filtering to a single venue), and neighborhoods had no chip
 at all. The country row, by contrast, is bounded by how much of the world
@@ -39,20 +39,33 @@ you've been to, and the rows below it only appear for branches you've opened.
 Every tier is multi-select and they compose: Italy, or Florence + Milan, or
 Florence + Tokyo. Selecting a child of a selected parent narrows (Italy →
 Florence) rather than un-checking it, which is the gesture people actually
-want from a drill-down; the parent then renders "mixed". All three rows are
-baked into the DOM and shown/hidden by the script, so there's nothing to
-construct at runtime.{%- endcomment -%}
+want from a drill-down; the parent then renders "mixed".
+
+Opening a branch expands it inline, right after its parent chip, as a tinted
+group (Morocco → Marrakech, Fes…), and a city's neighborhoods nest the same
+way inside it. It used to open as a separate row under the country row, which
+put the children far from the chip you'd just tapped. Every branch is baked
+into the DOM and shown/hidden by the script, so there's nothing to construct
+at runtime.{%- endcomment -%}
 <div class="media-toolbar places-toolbar">
   <div class="places-dest" role="group" aria-label="Filter by destination">
     <div class="places-tier" data-tier="1">
       <button type="button" class="tag places-clear is-active" id="places-clear" aria-pressed="true">Everywhere</button>
-      {% for c in tree %}{% include place-chip.html n=c %}{% endfor %}
-    </div>
-    <div class="places-tier" data-tier="2" hidden>
-      {% for c in tree %}{% for city in c.children %}{% include place-chip.html n=city %}{% endfor %}{% endfor %}
-    </div>
-    <div class="places-tier" data-tier="3" hidden>
-      {% for c in tree %}{% for city in c.children %}{% for a in city.children %}{% include place-chip.html n=a %}{% endfor %}{% endfor %}{% endfor %}
+      {%- for c in tree %}
+      {% include place-chip.html n=c %}
+      {%- if c.children.size > 0 %}
+      <span class="places-branch" data-tier="2" data-parent="{{ c.slug }}" role="group" aria-label="Places in {{ c.name | escape }}" hidden>
+        {%- for city in c.children %}
+        {% include place-chip.html n=city %}
+        {%- if city.children.size > 0 %}
+        <span class="places-branch" data-tier="3" data-parent="{{ city.slug }}" role="group" aria-label="Places in {{ city.name | escape }}" hidden>
+          {%- for a in city.children %}{% include place-chip.html n=a %}{% endfor -%}
+        </span>
+        {%- endif %}
+        {%- endfor %}
+      </span>
+      {%- endif %}
+      {%- endfor %}
     </div>
   </div>
   <div class="media-toolbar-controls">
@@ -238,6 +251,7 @@ Default.css is deliberately not shipped).{%- endcomment -%}
     var destWrap = document.querySelector('.places-dest');
     var nodeBtns = Array.prototype.slice.call(destWrap.querySelectorAll('.places-node'));
     var tierRows = Array.prototype.slice.call(destWrap.querySelectorAll('.places-tier'));
+    var branches = Array.prototype.slice.call(destWrap.querySelectorAll('.places-branch'));
     var clearBtn = document.getElementById('places-clear');
     var typeSelect = document.getElementById('places-type');
     var ratingSelect = document.getElementById('places-rating');
@@ -414,10 +428,9 @@ Default.css is deliberately not shipped).{%- endcomment -%}
         var parentState = parent ? nodeState(parent) : 'on';
         b.hidden = parentState === 'off';
       });
-      tierRows.forEach(function (row) {
-        if (row.dataset.tier === '1') return;
-        row.hidden = !Array.prototype.some.call(
-          row.querySelectorAll('.places-node'), function (b) { return !b.hidden; });
+      // A branch (the inline group of a node's children) opens with its parent.
+      branches.forEach(function (br) {
+        br.hidden = nodeState(br.dataset.parent) === 'off';
       });
       clearBtn.classList.toggle('is-active', selection.length === 0);
       clearBtn.setAttribute('aria-pressed', String(selection.length === 0));

@@ -4,10 +4,12 @@
 // .media-toggle styles (_media.scss, _style.scss); only what's new lives here.
 
 /* ---- Destination filter: country → city → neighborhood drill-down ---- */
-/* One row per tier, stacked. Tier 1 is always there; the rows below appear
-   only for branches the visitor has opened, so the toolbar's height tracks how
-   deep they've gone rather than how many places exist. Chips are the shared
-   `.tag` — only the tri-state and the count badge are new here. */
+/* One wrapping row of country chips. Opening a branch expands its children
+   inline, straight after the chip you tapped, as a tinted group — so the
+   cities of Morocco sit next to Morocco rather than in a separate row below
+   the whole country list. A city's neighborhoods nest the same way inside its
+   country's group, a shade deeper. Chips are the shared `.tag` — only the
+   tri-state, the count badge and the branch grouping are new here. */
 .places-dest {
   display: flex;
   flex-direction: column;
@@ -26,27 +28,24 @@
   gap: 0.4em;
   width: 100%;
 }
-.places-tier[hidden] { display: none; }
 
-/* The country row wraps to two lines on its own, so an indent alone wouldn't
-   separate the tiers — a wrapped line and a nested row would look identical.
-   A leading ↳ marks where each sub-row starts, and the indent stacks, so the
-   drill-down reads as a drill-down however much any one row wraps. */
-.places-tier[data-tier="2"]::before,
-.places-tier[data-tier="3"]::before {
-  content: "\21B3";
-  color: var(--color-text-tertiary);
-  opacity: 0.55;
-  font-size: 0.8em;
-  line-height: 1;
-  margin-right: 0.1em;
+.places-branch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2em 0.4em;
+  border-radius: 0.9em;
+  background: color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+  max-width: 100%;
 }
-.places-tier[data-tier="2"] { padding-left: 0.9em; }
-.places-tier[data-tier="3"] { padding-left: 2.4em; }
+.places-branch .places-branch {
+  background: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+}
+.places-branch[hidden] { display: none; }
 
-/* Each tier also reads a touch quieter than the one above. */
-.places-tier[data-tier="2"] .places-node,
-.places-tier[data-tier="3"] .places-node { font-size: 0.7em; }
+/* Children read a touch quieter than their parent. */
+.places-branch .places-node { font-size: 0.7em; }
 
 .places-node[hidden] { display: none; }
 
@@ -525,16 +524,15 @@ button.tag.places-node.is-empty.is-mixed {
   /* Destination tiers become horizontal rails rather than wrapping into a
      wall of chips — /media/ swaps its chips for a <select> here, but that
      would cost both the multi-select and the drill-down, which are the whole
-     point. Scrolling a row is the cheaper trade. Each row scrolls
-     independently, so opening a branch never pushes the list off-screen. */
+     point. Scrolling a row is the cheaper trade. A branch opens
+     inside the rail, so opening one never pushes the list off-screen. */
   .places-dest { flex-basis: 100%; }
   .places-tier {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
     /* Room for the chips' focus ring; the rail stops at the body's padding
-       rather than bleeding to the viewport edge. Left padding is left to the
-       per-tier indent above. */
+       rather than bleeding to the viewport edge. */
     padding-top: 2px;
     padding-bottom: 2px;
     padding-right: 2px;
@@ -542,6 +540,7 @@ button.tag.places-node.is-empty.is-mixed {
   }
   .places-tier::-webkit-scrollbar { display: none; }
   .places-tier .tag { flex: 0 0 auto; }
+  .places-branch { flex-wrap: nowrap; flex: 0 0 auto; }
 
   /* The fixed 5-column table crushes on a phone (same fix as /media/):
      stack each row — name full-width, then where (left) and rating (right).
