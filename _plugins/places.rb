@@ -321,7 +321,7 @@ class PlacesGenerator < Jekyll::Generator
 
   def resolve_venue(doc)
     doc.data["place_kind"] = "venue"
-    doc.data["place_type"] = normalize_link(Array(doc.data["type"]).first)
+    doc.data["place_type"] = venue_type(doc)
 
     city, area = resolve_city_area(doc.data["loc"])
     country = resolve_country(city)
@@ -490,6 +490,20 @@ class PlacesGenerator < Jekyll::Generator
   # `[[coops-site-publish/Places/Cobble Hill]]` or `[[Vienna|Wien]]` — so
   # prefer the alias, else the target's basename, so a vault-relative path
   # never leaks into the rendered page.
+  # A venue's category is a word like [[Restaurants]]. A value with no letters
+  # in it (The Grey Barn once had `type: "5"`, its rating in the wrong field)
+  # would otherwise become a "5" option in the /places/ Type filter, so drop it
+  # — the venue lists untyped, like one that was never categorised — and say
+  # which note to fix.
+  def venue_type(doc)
+    type = normalize_link(Array(doc.data["type"]).first)
+    return type if type.nil? || type.match?(/\p{L}/)
+
+    Jekyll.logger.warn "Places:", "ignoring type '#{type}' on #{File.basename(doc.path)} — " \
+                                  "not a category (a rating in the wrong field?)"
+    nil
+  end
+
   def normalize_link(raw)
     return nil if blank?(raw)
     inner = raw.to_s.gsub(/\[\[|\]\]/, "").strip
