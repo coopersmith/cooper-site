@@ -40,6 +40,9 @@ countries:
   St. Simons Island: United States
   Boulder: United States
   Green Bay: United States
+  Detroit: United States
+  # Wisconsin's Northwoods; small enough that the town is the destination.
+  Manitowish Waters: United States
   # The island is the destination; its towns (West Tisbury, Edgartown) are
   # neighborhoods of it below.
   Martha's Vineyard: United States
@@ -63,6 +66,7 @@ countries:
   # a winery — same reason Farm Coast and Upstate are cities here.
   Piedmont: Italy
   Venice: Italy
+  Florence: Italy
   Marrakech: Morocco
   Cape Town: South Africa
   Kruger National Park: South Africa
@@ -148,3 +152,8 @@ coords:
 # for genuinely different spellings.
 aliases:
   RI Farm Coast: Farm Coast
+  # One venue is filed under [[Brooklyn NY]] rather than a neighborhood. This
+  # files it under New York City with no neighborhood; it does *not* make the
+  # bare borough [[Brooklyn]] mean anything (see the neighborhoods note above
+  # for why that stays unmapped).
+  Brooklyn NY: New York City
