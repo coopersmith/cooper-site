@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "set"
+require_relative "country_lookup"
 
 # Places model.
 #
@@ -175,6 +176,7 @@ class PlacesGenerator < Jekyll::Generator
       @city_country[key] ||= canonical(country) if country
     end
 
+    place_cities_by_coords(venues)
     venues.each { |doc| resolve_venue(doc) }
 
     # Names first, then the tree (which is where slugs are minted and any
@@ -377,6 +379,37 @@ class PlacesGenerator < Jekyll::Generator
     return named unless blank?(named)
     @unplaced[city] = true
     nil
+  end
+
+  # The last resort, run before any venue resolves: a city nothing else
+  # places (no destination note, no places_geo.yml line, no country in the
+  # chain) takes the country its venues' pins fall in, via the bundled border
+  # file in country_lookup.rb. Learned per city rather than per venue, so a
+  # venue there with no `location` and a trip to that city (trips.rb) resolve
+  # the same way. places_geo.yml and the notes still win wherever they speak,
+  # which is what keeps hand-named regions (Farm Coast, Lake Como) as they are.
+  def place_cities_by_coords(venues)
+    learned = Hash.new { |h, k| h[k] = [] }
+    venues.each do |doc|
+      city, = resolve_city_area(doc.data["loc"])
+      next if blank?(city) || known_city?(city) || country?(city)
+      next if Array(doc.data["loc"]).any? { |l| country?(canonical(normalize_link(l))) }
+
+      lat, lng = coords(doc)
+      country = CountryLookup.instance.country_at(lat, lng)
+      learned[city] << country if country
+    end
+    return if learned.empty?
+
+    learned.each do |city, found|
+      country = found.tally.max_by { |_, n| n }.first
+      @city_country[city.downcase] = country
+      @spelling[country.downcase] ||= country
+      @countries |= [country.downcase]
+      @regions |= [country.downcase]
+    end
+    Jekyll.logger.info "Places:", "placed by coordinates: " +
+      learned.map { |city, found| "#{city} → #{found.tally.max_by { |_, n| n }.first}" }.sort.join(", ")
   end
 
   def non_region_locs(locs)
