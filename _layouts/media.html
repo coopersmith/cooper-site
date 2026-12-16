@@ -28,9 +28,17 @@ through. display_title is set by the tv_shows plugin.{%- endcomment -%}
 {%- assign genre = page.genre | join: ', ' | replace: '[', '' | replace: ']', '' | replace: '  ', ' ' | strip -%}
 {%- assign cast = page.cast | join: ', ' | replace: '[', '' | replace: ']', '' | replace: '  ', ' ' | strip -%}
 
-{%- comment -%}"Completed" date: when it was read/watched/heard — books use
+{%- comment -%}Finish date: when it was read/watched/heard — books use
 `end`, movies/albums `last`. Shown only when set; unread items and pre-tracking
-entries simply have no Completed fact. `created` (date added) is never used.{%- endcomment -%}
+entries simply have no such fact. `created` (date added) is never used. The
+label is the verb for the medium (Read / Watched / Listened), falling back to
+"Finished" for any other `type`.{%- endcomment -%}
+{%- case type -%}
+  {%- when 'Book' -%}{%- assign finished_label = 'Read' -%}
+  {%- when 'Movie', 'Show' -%}{%- assign finished_label = 'Watched' -%}
+  {%- when 'Album' -%}{%- assign finished_label = 'Listened' -%}
+  {%- else -%}{%- assign finished_label = 'Finished' -%}
+{%- endcase -%}
 {%- assign finished = nil -%}
 {%- if page.end -%}{%- assign finished = page.end -%}{%- elsif page.last -%}{%- assign finished = page.last -%}{%- endif -%}
 
@@ -49,7 +57,7 @@ entries simply have no Completed fact. `created` (date added) is never used.{%- 
         run when they have one; everything else — and any TV note without it —
         shows the release `year`.{%- endcomment -%}
         {%- if page.tv_kind and page.aired -%}<dt>Aired</dt><dd>{{ page.aired }}</dd>{%- elsif page.year -%}<dt>Year</dt><dd>{{ page.year }}</dd>{%- endif -%}
-        {%- if finished -%}<dt>Completed</dt><dd>{{ finished | date: "%B %-d, %Y" }}</dd>{%- endif -%}
+        {%- if finished -%}<dt>{{ finished_label }}</dt><dd>{{ finished | date: "%B %-d, %Y" }}</dd>{%- endif -%}
         {%- if genre != '' -%}<dt>Genre</dt><dd>{{ genre }}</dd>{%- endif -%}
         {%- if page.runtime -%}<dt>Runtime</dt><dd>{{ page.runtime }}</dd>{%- endif -%}
         {%- if page.pages -%}<dt>Pages</dt><dd>{{ page.pages }}</dd>{%- elsif page.length -%}<dt>Pages</dt><dd>{{ page.length }}</dd>{%- endif -%}
