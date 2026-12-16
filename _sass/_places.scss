@@ -30,10 +30,9 @@
 
 /* A branch adds no box of its own (display: contents), so its chips flow in
    the same row as the countries and an opened branch only moves what comes
-   after it, not the whole toolbar. A leading › ties it to its parent chip,
-   and its chips carry a faint fill, so "Morocco › Marrakech" reads as a
-   drill-down and the next plain chip reads as the next country. Every chip
-   keeps the same size, so opening a branch never reflows the ones before it. */
+   after it, not the whole toolbar. A leading › ties it to its parent chip
+   ("Morocco › Marrakech"); otherwise its chips look like every other chip —
+   a fill or a smaller size read as disabled, and resizing reflowed the row. */
 .places-branch { display: contents; }
 .places-branch::before {
   content: "\203A";
@@ -43,13 +42,6 @@
   margin: 0 -0.15em;
 }
 .places-branch[hidden] { display: none; }
-
-.places-branch .places-node:not(.is-active):not(.is-mixed) {
-  background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
-}
-/* Neighborhoods sit inside their country's run of cities, so a dashed
-   outline marks where a city's neighborhoods stop and the next city starts. */
-.places-branch .places-branch .places-node:not(.is-active):not(.is-mixed) { border-style: dashed; }
 
 .places-node[hidden] { display: none; }
 
