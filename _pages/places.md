@@ -30,43 +30,47 @@ time).{%- endcomment -%}
 {% assign types = types | sort %}
 
 {%- comment -%}Destination filter: a drill-down over the country → city →
-neighborhood tree. A flat chip per city didn't scale — the
+neighborhood tree, one row per tier. A flat chip per city didn't scale — the
 number of chips grew with the number of places (47 venues had produced 26 city
 chips, 17 of them filtering to a single venue), and neighborhoods had no chip
 at all. The country row, by contrast, is bounded by how much of the world
-you've been to, and the levels below it only appear for branches you've opened.
+you've been to, and the rows below it only appear for branches you've opened.
 
 Every tier is multi-select and they compose: Italy, or Florence + Milan, or
 Florence + Tokyo. Selecting a child of a selected parent narrows (Italy →
 Florence) rather than un-checking it, which is the gesture people actually
 want from a drill-down; the parent then renders "mixed".
 
-The row shows one level at a time — a breadcrumb drill-down. Tapping a
-destination that has places inside it selects it *and* opens its level:
-the row becomes that destination's chip (to re-pick the whole thing) followed
-by its children, and a breadcrumb above it ("All destinations › United
-States") steps back up. Levels never share a row, so there's never a question
-of where one ends. Picks made on other levels stay visible below the row as
-removable chips, which is what keeps Florence + Tokyo possible. (Two earlier
-layouts: a row per tier stacked under the countries put children far from the
-chip you tapped; children expanded inline after their parent couldn't show
-where a run of neighborhoods ended without a box around each group.) Every
-chip is baked into the DOM and shown/hidden by the script, so there's nothing
-to construct at runtime.{%- endcomment -%}
+Countries are the one row. Each country you pick opens its own labeled module
+below it ("Italy": Florence, Milan…), in the country row's order, and
+each city you pick inside one opens its neighborhoods as a labeled sub-row in
+that same module. Every level and every country has a visible start and end.
+(Earlier layouts that lost that: one shared row per tier ran several
+countries' cities together; inline expansion and a one-level breadcrumb were
+tried on COO-182 and dropped.) Everything is baked into the DOM and
+shown/hidden by the script, so there's nothing to construct at runtime.{%- endcomment -%}
 <div class="media-toolbar places-toolbar">
   <div class="places-dest" role="group" aria-label="Filter by destination">
-    <nav class="places-crumbs" aria-label="Destination level" hidden></nav>
     <div class="places-tier" data-tier="1">
       <button type="button" class="tag places-clear is-active" id="places-clear" aria-pressed="true">Everywhere</button>
-      {%- for c in tree %}
-      {% include place-chip.html n=c %}
-      {%- for city in c.children %}
-      {% include place-chip.html n=city %}
-      {%- for a in city.children %}{% include place-chip.html n=a %}{% endfor %}
-      {%- endfor %}
-      {%- endfor %}
+      {% for c in tree %}{% include place-chip.html n=c %}{% endfor %}
     </div>
-    <div class="places-picked" hidden></div>
+    {%- for c in tree %}{% if c.children.size > 0 %}
+    <section class="places-module" data-module="{{ c.slug }}" aria-label="Places in {{ c.name | escape }}" hidden>
+      <span class="places-module-label">{{ c.name }}</span>
+      <div class="places-tier" data-tier="2">
+        {%- for city in c.children %}{% include place-chip.html n=city %}{% endfor -%}
+      </div>
+      {%- for city in c.children %}{% if city.children.size > 0 %}
+      <div class="places-sub" data-module="{{ city.slug }}" hidden>
+        <span class="places-module-label">{{ city.name }}</span>
+        <div class="places-tier" data-tier="3">
+          {%- for a in city.children %}{% include place-chip.html n=a %}{% endfor -%}
+        </div>
+      </div>
+      {%- endif %}{% endfor %}
+    </section>
+    {%- endif %}{% endfor %}
   </div>
   <div class="media-toolbar-controls">
     {%- comment -%}The four filters are one group so they wrap among
@@ -251,8 +255,7 @@ Default.css is deliberately not shipped).{%- endcomment -%}
     var destWrap = document.querySelector('.places-dest');
     var nodeBtns = Array.prototype.slice.call(destWrap.querySelectorAll('.places-node'));
     var tierRows = Array.prototype.slice.call(destWrap.querySelectorAll('.places-tier'));
-    var crumbs = destWrap.querySelector('.places-crumbs');
-    var picked = destWrap.querySelector('.places-picked');
+    var modules = Array.prototype.slice.call(destWrap.querySelectorAll('[data-module]'));
     var clearBtn = document.getElementById('places-clear');
     var typeSelect = document.getElementById('places-type');
     var ratingSelect = document.getElementById('places-rating');
@@ -291,9 +294,6 @@ Default.css is deliberately not shipped).{%- endcomment -%}
     // Selected destination nodes, in the order they were picked (the export
     // title reads back in that order). Empty means Everywhere.
     var selection = [];
-    // The level the chip row is showing: a node slug, or null for the
-    // countries. Navigation only — it never changes what's filtered.
-    var level = null;
     var currentType = 'all';
     // The one filter that doesn't start wide open — see the toolbar comment.
     var DEFAULT_RATING = '5';
@@ -423,74 +423,30 @@ Default.css is deliberately not shipped).{%- endcomment -%}
 
     function renderChips() {
       nodeBtns.forEach(function (b) {
-        var slug = b.dataset.node;
-        var state = nodeState(slug);
+        var state = nodeState(b.dataset.node);
         b.classList.toggle('is-active', state === 'on');
         b.classList.toggle('is-mixed', state === 'mixed');
         b.setAttribute('aria-pressed', state === 'on' ? 'true' : state === 'mixed' ? 'mixed' : 'false');
-        // One level at a time: the level's own chip (leading, so the whole
-        // branch can be re-picked) and its children.
-        var isLevel = slug === level;
-        b.classList.toggle('is-level', isLevel);
-        b.classList.toggle('has-kids', NODES[slug].kids.length > 0 && !isLevel);
-        b.hidden = !(isLevel || (b.dataset.parent || null) === level);
+        // A tier only opens under a branch that's on or narrowed into.
+        var parent = b.dataset.parent;
+        var parentState = parent ? nodeState(parent) : 'on';
+        b.hidden = parentState === 'off';
       });
-      clearBtn.hidden = level !== null;
+      tierRows.forEach(function (row) {
+        if (row.dataset.tier === '1') return;
+        row.hidden = !Array.prototype.some.call(
+          row.querySelectorAll('.places-node'), function (b) { return !b.hidden; });
+      });
+      // Each picked country opens its own labeled module below the country
+      // row (and each picked city its neighborhoods, inside that module).
+      // Modules keep the country row's order, so opening or narrowing one
+      // never reshuffles the others.
+      modules.forEach(function (m) {
+        m.hidden = nodeState(m.dataset.module) === 'off';
+      });
       clearBtn.classList.toggle('is-active', selection.length === 0);
       clearBtn.setAttribute('aria-pressed', String(selection.length === 0));
-      renderCrumbs();
-      renderPicked();
       revealSelected();
-    }
-
-    function renderCrumbs() {
-      crumbs.hidden = level === null;
-      crumbs.innerHTML = '';
-      if (level === null) return;
-      var trail = ancestors(level).reverse();
-      var steps = [{ slug: '', name: 'All destinations' }].concat(trail.map(function (s) { return NODES[s]; }));
-      steps.forEach(function (n) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'places-crumb';
-        btn.dataset.level = n.slug;
-        btn.textContent = n.name;
-        crumbs.appendChild(btn);
-        crumbs.appendChild(document.createTextNode(' › '));
-      });
-      var here = document.createElement('span');
-      here.className = 'places-crumb-here';
-      here.setAttribute('aria-current', 'location');
-      here.textContent = NODES[level].name;
-      crumbs.appendChild(here);
-    }
-
-    // Picks the row isn't showing (made on another level), as removable chips.
-    function renderPicked() {
-      var off = selection.filter(function (s) { return NODES[s].el.hidden; });
-      picked.hidden = off.length === 0;
-      picked.innerHTML = '';
-      if (!off.length) return;
-      var label = document.createElement('span');
-      label.className = 'places-picked-label muted';
-      label.textContent = 'Also showing';
-      picked.appendChild(label);
-      off.forEach(function (s) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tag is-active places-picked-chip';
-        btn.dataset.unpick = s;
-        btn.setAttribute('aria-label', 'Remove ' + NODES[s].name);
-        btn.textContent = NODES[s].name + ' \u00d7';
-        picked.appendChild(btn);
-      });
-    }
-
-    // The level that best shows a selection: the deepest picked node's own
-    // level when it has children, else the level it sits on.
-    function levelFor(slug) {
-      if (!slug || !NODES[slug]) return null;
-      return NODES[slug].kids.length ? slug : (NODES[slug].parent || null);
     }
 
     // On a narrow screen each tier is a horizontal rail (see _places.scss), so
@@ -500,7 +456,6 @@ Default.css is deliberately not shipped).{%- endcomment -%}
     // no-ops on desktop, where the rows wrap instead of scrolling.
     function revealSelected() {
       tierRows.forEach(function (row) {
-        if (level !== null) { row.scrollLeft = 0; return; }
         if (row.hidden || row.scrollWidth <= row.clientWidth) return;
         var chip = null;
         Array.prototype.some.call(row.querySelectorAll('.places-node'), function (b) {
@@ -833,7 +788,6 @@ Default.css is deliberately not shipped).{%- endcomment -%}
       if (!slug || !NODES[slug]) return;
       if (mapView) mapView.map.closePopup();
       selection = [slug];
-      level = levelFor(slug);
       applyDest(); // in map view this already refits to the new pin set
       if (currentView !== 'map') setView('map');
     }
@@ -847,23 +801,10 @@ Default.css is deliberately not shipped).{%- endcomment -%}
 
     viewBtns.forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
     destWrap.addEventListener('click', function (e) {
-      var crumb = e.target.closest && e.target.closest('.places-crumb');
-      if (crumb) { level = crumb.dataset.level || null; renderChips(); return; }
-      var unpick = e.target.closest && e.target.closest('[data-unpick]');
-      if (unpick) { toggleNode(unpick.dataset.unpick); return; }
       var chip = e.target.closest && e.target.closest('.places-node');
-      if (!chip) return;
-      var slug = chip.dataset.node;
-      // Tapping into a destination with places inside opens its level, unless
-      // the tap just un-picked it.
-      if (slug !== level && NODES[slug].kids.length) {
-        toggleNode(slug);
-        if (nodeState(slug) !== 'off') { level = slug; renderChips(); }
-        return;
-      }
-      toggleNode(slug);
+      if (chip) toggleNode(chip.dataset.node);
     });
-    clearBtn.addEventListener('click', function () { selection = []; level = null; applyDest(); });
+    clearBtn.addEventListener('click', function () { selection = []; applyDest(); });
     if (typeSelect) typeSelect.addEventListener('change', function () {
       currentType = typeSelect.value;
       renderCounts();
@@ -930,7 +871,6 @@ Default.css is deliberately not shipped).{%- endcomment -%}
     } else {
       try { var saved = localStorage.getItem('placesView'); if (VIEWS[saved]) initView = saved; } catch (e) {}
     }
-    if (selection.length) level = levelFor(selection[selection.length - 1]);
     renderChips();
     renderCounts();
     applyVisibility();

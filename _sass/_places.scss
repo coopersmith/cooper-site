@@ -4,10 +4,10 @@
 // .media-toggle styles (_media.scss, _style.scss); only what's new lives here.
 
 /* ---- Destination filter: country → city → neighborhood drill-down ---- */
-/* One row of chips showing one level of the tree at a time, a breadcrumb
-   above it once you've drilled in, and the picks from other levels below.
-   Chips are the shared `.tag` — only the tri-state, the count badge and the
-   level markers are new here. */
+/* One row per tier, stacked. Tier 1 is always there; the rows below appear
+   only for branches the visitor has opened, so the toolbar's height tracks how
+   deep they've gone rather than how many places exist. Chips are the shared
+   `.tag` — only the tri-state and the count badge are new here. */
 .places-dest {
   display: flex;
   flex-direction: column;
@@ -26,55 +26,36 @@
   gap: 0.4em;
   width: 100%;
 }
+.places-tier[hidden] { display: none; }
 
-/* Breadcrumb drill-down: the row shows one level, the crumbs above it step
-   back up. Plain text buttons, so they read as navigation, not filters. */
-.places-crumbs {
-  font-size: 0.75em;
-  line-height: 1.3;
-  margin-bottom: 0; /* the global nav margin would push the row away */
-  color: var(--color-text-tertiary);
-}
-.places-crumbs[hidden] { display: none; }
-.places-crumb {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 0.2em;
-}
-.places-crumb:hover { color: var(--color-text-primary); }
-.places-crumb-here { color: var(--color-text-secondary); }
-
-/* The level's own chip leads its row; a › splits it from its children. */
-.places-node.is-level { position: relative; margin-right: 0.9em; }
-.places-node.is-level::after {
-  content: "\203A";
-  position: absolute;
-  right: -0.95em;
-  color: var(--color-text-tertiary);
-}
-/* A chip with places inside opens a level when tapped; a trailing › says so. */
-.places-node.has-kids .places-node-n::after {
-  content: " \203A";
-}
-
-/* Picks made on another level, kept visible (and removable) here. */
-.places-picked {
+/* A picked country's module: a label, its cities, and a labeled sub-row of
+   neighborhoods for each picked city. A hairline rule on the left marks
+   where the module starts and ends, so two countries' cities never run
+   together. */
+.places-module {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4em;
+  flex-direction: column;
+  gap: 0.3em;
+  width: 100%;
+  padding-left: 0.7em;
+  border-left: 1px solid var(--color-border);
 }
-.places-picked[hidden] { display: none; }
-.places-picked-label { font-size: 0.75em; }
+.places-module[hidden],
+.places-sub[hidden] { display: none; }
+.places-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  padding-left: 0.7em;
+  border-left: 1px solid var(--color-border);
+}
+.places-module-label {
+  font-size: 0.7em;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.02em;
+}
 
-.places-node[hidden],
-.places-clear[hidden] { display: none; }
+.places-node[hidden] { display: none; }
 
 /* The count badge: how much is down this branch, live against the Type
    filter. Tabular so the chips don't jiggle as the numbers change. */
@@ -551,15 +532,16 @@ button.tag.places-node.is-empty.is-mixed {
   /* Destination tiers become horizontal rails rather than wrapping into a
      wall of chips — /media/ swaps its chips for a <select> here, but that
      would cost both the multi-select and the drill-down, which are the whole
-     point. Scrolling a row is the cheaper trade. Drilling in
-     swaps the rail's contents, so it never pushes the list off-screen. */
+     point. Scrolling a row is the cheaper trade. Each row scrolls
+     independently, so opening a branch never pushes the list off-screen. */
   .places-dest { flex-basis: 100%; }
   .places-tier {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
     /* Room for the chips' focus ring; the rail stops at the body's padding
-       rather than bleeding to the viewport edge. */
+       rather than bleeding to the viewport edge. Left padding is left to the
+       per-tier indent above. */
     padding-top: 2px;
     padding-bottom: 2px;
     padding-right: 2px;
