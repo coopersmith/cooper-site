@@ -11,13 +11,13 @@ location:
   - "-73.99627425075094"
 rating:
 created:
-last: 2025-07-23
+last: 2026-09-10
 tags:
   - places
   - bars
-visit_count: 1
+visit_count: 2
 first_visit: 2025-07-23
-last_visit: 2025-07-23
+last_visit: 2026-09-10
 foursquare:
   - https://app.foursquare.com/v/52487385498e8d3af50faac2
 ---

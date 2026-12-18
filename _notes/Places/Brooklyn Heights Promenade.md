@@ -10,10 +10,10 @@ location:
   - "-73.99685386352785"
 rating:
 created: 2012-05-14
-last: 2026-07-31
-visit_count: 47
+last: 2026-11-20
+visit_count: 60
 first_visit: 2012-05-14
-last_visit: 2026-07-31
+last_visit: 2026-11-20
 source:
 foursquare:
   - https://app.foursquare.com/v/42377700f964a52024201fe3

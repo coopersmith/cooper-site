@@ -1,6 +1,6 @@
 ---
-visit_count: 8
-last_visit: 2025-07-23
+visit_count: 9
+last_visit: 2026-12-12
 first_visit: 2019-11-13
 categories:
   - "[[Places]]"
@@ -14,7 +14,7 @@ location:
   - "-73.995299545487"
 rating: 6
 created: 2019-11-14
-last: 2025-07-23
+last: 2026-12-12
 tags:
   - places
   - restaurants

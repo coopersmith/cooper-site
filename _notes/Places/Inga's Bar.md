@@ -12,14 +12,14 @@ location:
   - "-73.99364588566934"
 rating: 6
 created:
-last: 2026-05-28
+last: 2026-12-12
 tags:
   - places
   - restaurants
   - bars
-visit_count: 11
+visit_count: 15
 first_visit: 2023-03-06
-last_visit: 2026-05-28
+last_visit: 2026-12-12
 foursquare:
   - https://app.foursquare.com/v/6225507cfa0ba360471587a8
 ---
