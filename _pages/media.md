@@ -68,7 +68,7 @@ both out of the library.{%- endcomment -%}
         <th class="index-title">Title</th>
         <th class="index-meta">Type</th>
         <th class="index-meta">By</th>
-        <th class="index-date">Completed</th>
+        <th class="index-date" data-date-heading>Finished</th>
         <th class="index-date">Rating</th>
       </tr>
     </thead>
@@ -93,7 +93,7 @@ both out of the library.{%- endcomment -%}
       {% elsif e.creator %}{% assign creator = e.creator | join: ', ' %}{% endif %}
       {% assign creator = creator | replace: '[', '' | replace: ']', '' | replace: '  ', ' ' | strip %}
       {% assign sorttitle = disp | downcase | strip %}
-      {%- comment -%}The Completed column shows only when I finished something —
+      {%- comment -%}The Finished column (headed Read/Watched/Listened/Seen under a type filter) shows only when I finished something —
       books store it in `end`, movies/albums in `last` (concerts use the gig
       date, below). Anything not finished shows nothing here. The date sort is a
       single reverse-chronological stream keyed on the watch/consume date
@@ -302,8 +302,14 @@ both out of the library.{%- endcomment -%}
       });
     }
 
+    // The date column takes the verb for whatever is showing: "Finished" for a
+    // mix of media, the medium's own verb under a type filter.
+    var dateHeading = document.querySelector('[data-date-heading]');
+    var DATE_HEADINGS = { book: 'Read', movie: 'Watched', show: 'Watched', album: 'Listened', concert: 'Seen' };
+
     function setFilter(type) {
       currentFilter = type;
+      if (dateHeading) dateHeading.textContent = DATE_HEADINGS[type] || 'Finished';
       chips.forEach(function (c) { c.classList.toggle('is-active', c.dataset.filter === type); });
       if (filterSelect && filterSelect.value !== type) filterSelect.value = type;
       var sortReset = syncSortOption();
