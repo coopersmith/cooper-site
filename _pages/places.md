@@ -39,21 +39,38 @@ you've been to, and the rows below it only appear for branches you've opened.
 Every tier is multi-select and they compose: Italy, or Florence + Milan, or
 Florence + Tokyo. Selecting a child of a selected parent narrows (Italy →
 Florence) rather than un-checking it, which is the gesture people actually
-want from a drill-down; the parent then renders "mixed". All three rows are
-baked into the DOM and shown/hidden by the script, so there's nothing to
-construct at runtime.{%- endcomment -%}
+want from a drill-down; the parent then renders "mixed".
+
+Countries are the one row. Each country you pick opens its own labeled module
+below it ("Italy": Florence, Milan…), in the country row's order, and
+each city you pick inside one opens its neighborhoods as a labeled sub-row in
+that same module. Every level and every country has a visible start and end.
+(Earlier layouts that lost that: one shared row per tier ran several
+countries' cities together; inline expansion and a one-level breadcrumb were
+tried on COO-182 and dropped.) Everything is baked into the DOM and
+shown/hidden by the script, so there's nothing to construct at runtime.{%- endcomment -%}
 <div class="media-toolbar places-toolbar">
   <div class="places-dest" role="group" aria-label="Filter by destination">
     <div class="places-tier" data-tier="1">
       <button type="button" class="tag places-clear is-active" id="places-clear" aria-pressed="true">Everywhere</button>
       {% for c in tree %}{% include place-chip.html n=c %}{% endfor %}
     </div>
-    <div class="places-tier" data-tier="2" hidden>
-      {% for c in tree %}{% for city in c.children %}{% include place-chip.html n=city %}{% endfor %}{% endfor %}
-    </div>
-    <div class="places-tier" data-tier="3" hidden>
-      {% for c in tree %}{% for city in c.children %}{% for a in city.children %}{% include place-chip.html n=a %}{% endfor %}{% endfor %}{% endfor %}
-    </div>
+    {%- for c in tree %}{% if c.children.size > 0 %}
+    <section class="places-module" data-module="{{ c.slug }}" aria-label="Places in {{ c.name | escape }}" hidden>
+      <span class="places-module-label">{{ c.name }}</span>
+      <div class="places-tier" data-tier="2">
+        {%- for city in c.children %}{% include place-chip.html n=city %}{% endfor -%}
+      </div>
+      {%- for city in c.children %}{% if city.children.size > 0 %}
+      <div class="places-sub" data-module="{{ city.slug }}" hidden>
+        <span class="places-module-label">{{ city.name }}</span>
+        <div class="places-tier" data-tier="3">
+          {%- for a in city.children %}{% include place-chip.html n=a %}{% endfor -%}
+        </div>
+      </div>
+      {%- endif %}{% endfor %}
+    </section>
+    {%- endif %}{% endfor %}
   </div>
   <div class="media-toolbar-controls">
     {%- comment -%}The four filters are one group so they wrap among
@@ -238,6 +255,7 @@ Default.css is deliberately not shipped).{%- endcomment -%}
     var destWrap = document.querySelector('.places-dest');
     var nodeBtns = Array.prototype.slice.call(destWrap.querySelectorAll('.places-node'));
     var tierRows = Array.prototype.slice.call(destWrap.querySelectorAll('.places-tier'));
+    var modules = Array.prototype.slice.call(destWrap.querySelectorAll('[data-module]'));
     var clearBtn = document.getElementById('places-clear');
     var typeSelect = document.getElementById('places-type');
     var ratingSelect = document.getElementById('places-rating');
@@ -418,6 +436,13 @@ Default.css is deliberately not shipped).{%- endcomment -%}
         if (row.dataset.tier === '1') return;
         row.hidden = !Array.prototype.some.call(
           row.querySelectorAll('.places-node'), function (b) { return !b.hidden; });
+      });
+      // Each picked country opens its own labeled module below the country
+      // row (and each picked city its neighborhoods, inside that module).
+      // Modules keep the country row's order, so opening or narrowing one
+      // never reshuffles the others.
+      modules.forEach(function (m) {
+        m.hidden = nodeState(m.dataset.module) === 'off';
       });
       clearBtn.classList.toggle('is-active', selection.length === 0);
       clearBtn.setAttribute('aria-pressed', String(selection.length === 0));

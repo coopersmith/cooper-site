@@ -88,6 +88,10 @@ $font-name: 'Hanken Grotesk' !default;
 // graph, wide embeds) can't produce a stray horizontal scroll.
 html {
   overflow-x: hidden;
+  /* Always reserve the scrollbar's width, so a page that filters itself
+     shorter than the window (/places/, /media/) doesn't lose its scrollbar
+     and shift the whole centred layout sideways on every click. */
+  scrollbar-gutter: stable;
 }
 
 body {

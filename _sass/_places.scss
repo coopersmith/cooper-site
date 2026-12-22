@@ -28,25 +28,32 @@
 }
 .places-tier[hidden] { display: none; }
 
-/* The country row wraps to two lines on its own, so an indent alone wouldn't
-   separate the tiers — a wrapped line and a nested row would look identical.
-   A leading ↳ marks where each sub-row starts, and the indent stacks, so the
-   drill-down reads as a drill-down however much any one row wraps. */
-.places-tier[data-tier="2"]::before,
-.places-tier[data-tier="3"]::before {
-  content: "\21B3";
-  color: var(--color-text-tertiary);
-  opacity: 0.55;
-  font-size: 0.8em;
-  line-height: 1;
-  margin-right: 0.1em;
+/* A picked country's module: a label, its cities, and a labeled sub-row of
+   neighborhoods for each picked city. A hairline rule on the left marks
+   where the module starts and ends, so two countries' cities never run
+   together. */
+.places-module {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  width: 100%;
+  padding-left: 0.7em;
+  border-left: 1px solid var(--color-border);
 }
-.places-tier[data-tier="2"] { padding-left: 0.9em; }
-.places-tier[data-tier="3"] { padding-left: 2.4em; }
-
-/* Each tier also reads a touch quieter than the one above. */
-.places-tier[data-tier="2"] .places-node,
-.places-tier[data-tier="3"] .places-node { font-size: 0.7em; }
+.places-module[hidden],
+.places-sub[hidden] { display: none; }
+.places-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  padding-left: 0.7em;
+  border-left: 1px solid var(--color-border);
+}
+.places-module-label {
+  font-size: 0.7em;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.02em;
+}
 
 .places-node[hidden] { display: none; }
 
